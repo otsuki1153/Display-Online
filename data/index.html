@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HTML, CSS and JavaScript demo</title>
+
+<style>
+    /* RESET BÁSICO */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* BODY */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0d0d0d;
+  color: #eaeaea;
+  padding: 16px;
+}
+
+/* PAINEL PRINCIPAL */
+.Panel {
+  max-width: 420px;
+  margin: 0 auto 32px auto;
+  background-color: #151515;
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  font-size: 22px;
+  color: #00ffd5;
+}
+
+header span {
+  font-size: 12px;
+  color: #aaaaaa;
+}
+
+/* CARDS */
+.card {
+  background-color: #1f1f1f;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.card h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* INPUT E BOTÃO */
+input[type="file"] {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+button {
+  background-color: #00ffd5;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background-color: #00cfae;
+}
+
+/* PREVIEW */
+.preview {
+  display: flex;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.preview canvas {
+  width: 256px;
+  height: 128px;
+  background-color: black;
+  image-rendering: pixelated;
+  border: 2px solid #00ffd5;
+}
+
+#frameInfo{
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+/* TUTORIAL */
+.tutorial {
+  max-width: 700px;
+  margin: 0 auto;
+  background-color: #151515;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+/* TÍTULOS */
+.tutorial h1 {
+  font-size: 22px;
+  color: #00ffd5;
+  margin-bottom: 12px;
+}
+
+.tutorial h2 {
+  font-size: 18px;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: #00bfff;
+}
+
+/* TEXTO */
+.tutorial p {
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+/* LISTAS */
+.tutorial ul {
+  margin-left: 20px;
+  margin-bottom: 12px;
+}
+
+.tutorial li {
+  margin-bottom: 6px;
+}
+
+/* BOX DE CONTEÚDO */
+.box {
+  background-color: #1f1f1f;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+/* LINKS */
+a {
+  color: #00bfff;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+textarea {
+  width: 100%;
+  height: 120px;
+  background-color: #0d0d0d;
+  color: #00ffd5;
+  border: 1px solid #333;
+  border-radius: 6px;
+  padding: 8px;
+  resize: vertical;
+  font-family: monospace;
+  font-size: 12px;
+}
+</style>
+
+</head>
+
+<body>
+<div class="Panel">
+<header>
+  <h1>OLED Control Panel</h1>
+  <span>ESP32 • 128x64 • Online</span>
+</header>
+
+<section class="card">
+  <h2>Upload Animation</h2>
+  <textarea id="bitmapInput" placeholder="Cole aqui o bitmap gerado pelo image2cpp"></textarea>
+<button id="sendBtn">Enviar</button>
+</section>
+
+<div class="preview">
+  <canvas width="128" height="64"></canvas>
+</div>
+
+<div id="frameInfo">Frames detectados: 0</div>
+
+</div>
+
+<footer>
+  Status: Ready
+</footer>
+
+<div class="tutorial">
+  <h1>Como conseguir o bitmap?</h1>
+
+  <p>
+    Este tutorial explica como transformar imagens ou animações em bitmap compatível
+    com displays OLED (como 128x64), utilizando ferramentas online gratuitas.
+    Não é necessário conhecimento em programação.
+  </p>
+
+  <h2>Criando animações a partir de GIFs (Photopea)</h2>
+
+  <p>
+    Esta etapa é necessária apenas se você estiver trabalhando com animações.
+  </p>
+
+  <div class="box">
+    <p><strong>Ferramenta:</strong></p>
+    <p>
+      <a href="https://www.photopea.com" target="_blank">
+        https://www.photopea.com
+      </a>
+    </p>
+
+    <p><strong>Passo a passo:</strong></p>
+    <ul>
+      <li>Abra o Photopea e carregue o arquivo GIF desejado.</li>
+      <li>Não ajuste o tamanho da imagem.</li>
+      <li>Não é necessário converter a imagem para preto e branco.</li>
+      <li>
+        Para exportar todos os frames do GIF:
+        <ul>
+          <li>Acesse <strong>Arquivo → Exportar camadas</strong></li>
+          <li>Desative a opção <strong>Only layers / folders, whose name starts with "-e-"</strong></li>
+        </ul>
+      </li>
+      <li>Todos os frames serão exportados automaticamente como imagens.</li>
+    </ul>
+  </div>
+
+  <h2>Parte 2 — Convertendo imagem ou animação para bitmap (image2cpp)</h2>
+
+  <div class="box">
+    <p><strong>Ferramenta:</strong></p>
+    <p>
+      <a href="https://javl.github.io/image2cpp/" target="_blank">
+        https://javl.github.io/image2cpp/
+      </a>
+    </p>
+
+    <p><strong>Configurações recomendadas:</strong></p>
+    <ul>
+      <li>Canvas size(s): <strong>128 x 64</strong></li>
+      <li>Identifier / Prefix: <strong>Mainbitmap</strong></li>
+      <li>Dithering: <strong>Binary</strong></li>
+      <li>Brightness / alpha threshold: <strong>128</strong></li>
+      <li>Scaling: <strong>Scale to fit keeping proportions</strong></li>
+      <li>Center image (Horizontal e Vertical): ativado</li>
+      <li>Rotate image: <strong>0</strong></li>
+    </ul>
+
+    <p>
+      Após carregar uma imagem ou múltiplas imagens, clique em
+      <strong>Generate Code</strong>.
+    </p>
+
+    <p>
+      Quando um arquivo contendo múltiplos frames é utilizado, o site aplica
+      automaticamente as configurações a todos os frames.
+    </p>
+  </div>
+
+  <p>
+    Ao final do processo, você terá um bitmap pronto para ser usado em displays OLED,
+    tanto para imagens estáticas quanto para animações.
+  </p>
+</div>
+
+<script>
+    // ================= CONFIG =================
+const WIDTH = 128;
+const HEIGHT = 64;
+const SCALE = 4;
+const BYTES_PER_FRAME = 1024;
+const FPS = 8;
+
+// ================= CANVAS =================
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = WIDTH;
+canvas.height = HEIGHT;
+canvas.style.width = WIDTH * SCALE + "px";
+canvas.style.height = HEIGHT * SCALE + "px";
+
+ctx.imageSmoothingEnabled = false;
+
+// ================= STATE =================
+let frames = [];
+let currentFrame = 0;
+let animTimer = null;
+
+// ================= PARSER =================
+function parseBitmapText(text) {
+  const hex = text.match(/0x[0-9a-fA-F]{2}/g);
+  if (!hex) return [];
+  return hex.map(v => parseInt(v, 16));
+}
+
+// ================= DRAW (Horizontal 1bit) =================
+function drawFrame(data) {
+  const img = ctx.createImageData(WIDTH, HEIGHT);
+
+  for (let page = 0; page < HEIGHT / 8; page++) {
+    for (let x = 0; x < WIDTH; x++) {
+      const byte = data[page * WIDTH + x];
+
+      for (let bit = 0; bit < 8; bit++) {
+        const y = page * 8 + bit;
+        if (y >= HEIGHT) continue;
+
+        const on = (byte >> bit) & 1;
+        const idx = (y * WIDTH + x) * 4;
+        const c = on ? 255 : 0;
+
+        img.data[idx]     = c;
+        img.data[idx + 1] = c;
+        img.data[idx + 2] = c;
+        img.data[idx + 3] = 255;
+      }
+    }
+  }
+
+  ctx.putImageData(img, 0, 0);
+}
+// ================= FRAME SPLIT =================
+function splitFrames(bytes) {
+  frames = [];
+  const totalFrames = Math.floor(bytes.length / BYTES_PER_FRAME);
+
+  for (let i = 0; i < totalFrames; i++) {
+    const start = i * BYTES_PER_FRAME;
+    const end = start + BYTES_PER_FRAME;
+    frames.push(bytes.slice(start, end));
+  }
+
+  return totalFrames;
+}
+
+// ================= ANIMATION =================
+function startAnimation() {
+  if (animTimer) clearInterval(animTimer);
+
+  currentFrame = 0;
+
+  animTimer = setInterval(() => {
+    drawFrame(frames[currentFrame]);
+    currentFrame = (currentFrame + 1) % frames.length;
+  }, 1000 / FPS);
+}
+
+function stopAnimation() {
+  clearInterval(animTimer);
+  animTimer = null;
+}
+
+// ================= MAIN =================
+function renderFromTextarea() {
+  stopAnimation();
+
+  const text = document.getElementById("bitmapInput").value;
+  const bytes = parseBitmapText(text);
+
+  if (bytes.length < BYTES_PER_FRAME) {
+    alert("Bitmap incompleto para 128x64");
+    return;
+  }
+
+  const totalFrames = splitFrames(bytes);
+
+  drawFrame(frames[0]);
+  startAnimation();
+
+  // INFO PARA O USUÁRIO / ARDUINO
+  console.log("Frames:", totalFrames);
+  console.log("Bytes por frame:", BYTES_PER_FRAME);
+
+  document.getElementById("frameInfo").innerText =
+    `Frames detectados: ${totalFrames}`;
+
+  sendToESP32();
+}
+
+// ================= EVENTS =================
+document.getElementById("sendBtn").addEventListener("click", renderFromTextarea);
+
+
+function buildBinaryAnimation(){
+  const totalBytes = frames.length * BYTES_PER_FRAME;
+  const buffer = new Uint8Array(totalBytes);
+
+  let offset = 0;
+  for(const frame of frames){
+    buffer.set(frame, offset);
+    offset += BYTES_PER_FRAME;
+  }
+
+  return buffer;
+}
+
+function sendToESP32(){
+  const binary = buildBinaryAnimation();
+  const blob = new Blob([binary], { type: "application/octet-stream" });
+  const formData = new FormData();
+  formData.append("file", blob, "frames.bin");
+
+  fetch("/upload", {
+    method: "POST",
+    body: formData
+  })
+
+  .then(res => res.text())
+  .then(txt => console.log("ESP32:", txt))
+  .catch(err => console.log(err));
+}
+
+
+
+</script>
+</body>
+</html>
